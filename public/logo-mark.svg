@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>India First Labs</title>
+  <defs>
+    <clipPath id="flask">
+      <path d="M232 132 V226 L140 370 Q124 404 162 404 H350 Q388 404 372 370 L280 226 V132 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0B1F4B"/>
+  <g clip-path="url(#flask)">
+    <rect x="100" y="278" width="312" height="140" fill="#FF9933"/>
+    <path d="M100 318 Q178 296 256 318 T412 318 V340 Q334 362 256 340 T100 340 Z" fill="#FFFFFF"/>
+    <path d="M100 340 Q178 362 256 340 T412 340 V420 H100 Z" fill="#138808"/>
+  </g>
+  <path d="M232 132 V226 L140 370 Q124 404 162 404 H350 Q388 404 372 370 L280 226 V132"
+        fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M212 124 H300" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="246" r="11" fill="#FF9933"/>
+  <circle cx="256" cy="198" r="7" fill="#FFFFFF"/>
+  <circle cx="258" cy="162" r="5" fill="#138808"/>
+</svg>
