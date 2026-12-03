@@ -42,7 +42,7 @@ export const tools: Tool[] = [
     category: 'Payments',
     openSource: true,
     license: 'MIT',
-    version: '0.1.0',
+    version: '0.1.1',
     install: { label: 'Add the crate', command: 'cargo add laravel-rust-razorpay' },
     links: [
       { label: 'Source on GitHub', href: 'https://github.com/indiafirstlab/laravel-rust-razorpay' },
@@ -188,7 +188,7 @@ let link = razorpay
     category: 'Backend',
     openSource: true,
     license: 'MIT',
-    version: '0.1.0',
+    version: '0.1.1',
     install: { label: 'Add the crate', command: 'cargo add laravel-rust-firebase' },
     links: [
       { label: 'Source on GitHub', href: 'https://github.com/indiafirstlab/laravel-rust-firebase' },
