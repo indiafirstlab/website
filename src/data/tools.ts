@@ -37,7 +37,7 @@ export const tools: Tool[] = [
     tagline:
       'Take payments through Razorpay in a Laravel for Rust app: UPI, cards, netbanking, subscriptions and payment links.',
     forIndia:
-      'Razorpay is how most Indian businesses take payments online. This create gets a Rust app to its first paid order in a few lines.',
+      'Razorpay is how most Indian businesses take payments online. This crate gets a Rust app to its first paid order in a few lines.',
     stack: 'Rust',
     category: 'Payments',
     openSource: true,
