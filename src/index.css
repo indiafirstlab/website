@@ -239,8 +239,8 @@ code, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
 .tricolour-rule { height: 8px; background: linear-gradient(90deg, var(--kesari) 0 33.3%, var(--white) 33.3% 66.6%, var(--hara) 66.6%); }
 
-.tool__body { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 3.5rem; padding-block: 3.5rem 5rem; align-items: start; }
-.tool__aside { position: sticky; top: 1.5rem; display: grid; gap: 1.5rem; }
+.tool__body { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 3.5rem; padding-block: 3.5rem 5rem; align-items: start; }
+.tool__aside { position: sticky; top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .install h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .command { display: flex; align-items: stretch; background: var(--neel); color: var(--white); border-radius: var(--radius-sm); overflow: hidden; }
 .command code { flex: 1; min-width: 0; padding: 0.8rem 0.9rem; font-size: 0.85rem; overflow-x: auto; white-space: nowrap; }

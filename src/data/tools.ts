@@ -33,9 +33,9 @@ export const GITHUB_ORG = 'https://github.com/indiafirstlab'
 export const tools: Tool[] = [
   {
     slug: 'laravel-rust-razorpay',
-    name: 'Razorpay for Laravel for Rust',
+    name: 'Razorpay for Laravel-Rust',
     tagline:
-      'Take payments through Razorpay in a Laravel for Rust app: UPI, cards, netbanking, subscriptions and payment links.',
+      'Take payments through Razorpay in a Laravel-Rust app: UPI, cards, netbanking, subscriptions and payment links.',
     forIndia:
       'Razorpay is how most Indian businesses take payments online. This crate gets a Rust app to its first paid order in a few lines.',
     stack: 'Rust',
@@ -173,6 +173,121 @@ let link = razorpay
         heading: 'Test without real money',
         body: [
           'Every request goes through Laravel’s HTTP client, so client::fake() intercepts it in your tests. Sign test webhooks with razorpay::signature::sign.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'laravel-rust-firebase',
+    name: 'Firebase for Laravel-Rust',
+    tagline:
+      'Use Firebase in a Laravel-Rust app: sign-in, push notifications, Firestore, Realtime Database, file storage and more.',
+    forIndia:
+      'Many Indian apps reach people on their phones first. This crate lets a Rust backend sign those users in and send them notifications through Firebase.',
+    stack: 'Rust',
+    category: 'Backend',
+    openSource: true,
+    license: 'MIT',
+    version: '0.1.0',
+    install: { label: 'Add the crate', command: 'cargo add laravel-rust-firebase' },
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/indiafirstlab/laravel-rust-firebase' },
+      { label: 'API docs on docs.rs', href: 'https://docs.rs/laravel-rust-firebase/latest/firebase/' },
+    ],
+    features: [
+      {
+        title: 'Authentication',
+        text: 'Manage users, verify ID tokens, and create custom tokens, session cookies and email links.',
+      },
+      {
+        title: 'Push notifications',
+        text: 'Send to one device, many devices or a topic with Cloud Messaging, or add the Fcm channel to a Laravel notification.',
+      },
+      {
+        title: 'Firestore',
+        text: 'Read and write any Serde type, with queries, batches and transactions.',
+      },
+      {
+        title: 'Realtime Database',
+        text: 'Values, queries, transactions and rules.',
+      },
+      {
+        title: 'Cloud Storage',
+        text: 'Upload files and create signed URLs that expire.',
+      },
+      {
+        title: 'Remote Config and App Check',
+        text: 'Publish config templates, and check that requests really come from your apps.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Set it up',
+        body: ['Register the service provider in src/app.rs:'],
+        code: {
+          lang: 'rust',
+          source: `Application::configure()
+    .with_providers(|providers| {
+        providers.add(firebase::FirebaseServiceProvider);
+    })`,
+        },
+      },
+      {
+        heading: 'Add your credentials',
+        body: [
+          'Download a service account’s JSON file from the Firebase console, under Project settings, then Service accounts. Keep it out of Git, and name it in .env:',
+        ],
+        code: {
+          lang: 'ini',
+          caption: 'Run cargo run -- firebase:check to make sure it works.',
+          source: 'FIREBASE_CREDENTIALS=storage/app/firebase-auth.json',
+        },
+      },
+      {
+        heading: 'Send a push notification',
+        code: {
+          lang: 'rust',
+          source: `let message = Message::to_token(token)
+    .notification("Order shipped", "It arrives on Friday.")
+    .data("order_id", "42");
+
+messaging.send(&message).await?;`,
+        },
+      },
+      {
+        heading: 'Manage users',
+        code: {
+          lang: 'rust',
+          source: `let user = auth
+    .create_user(CreateUser::new().email("asha@example.com").password("secret-1"))
+    .await?;
+
+auth.update_user(&user.uid, UpdateUser::new().display_name("Asha")).await?;`,
+        },
+      },
+      {
+        heading: 'Query Firestore',
+        body: [
+          'The package uses Firestore’s REST API, which has no realtime listeners.',
+        ],
+        code: {
+          lang: 'rust',
+          source: `let cities = firestore.collection("cities");
+
+cities.document("pune").set(&city).await?;
+
+let large = cities
+    .filter("population", Operator::GreaterThan, 1_000_000)
+    .order_by("population", Direction::Descending)
+    .limit(10)
+    .get()
+    .await?;`,
+        },
+      },
+      {
+        heading: 'Test without calling Firebase',
+        body: [
+          'Requests go through Laravel’s HTTP client, so client::fake() intercepts them in your tests. The local Firebase emulators work too.',
         ],
       },
     ],
