@@ -30,6 +30,20 @@ export default function ToolPage() {
             <div><dt>Language</dt><dd>{tool.stack}</dd></div>
             <div><dt>License</dt><dd>{tool.license}</dd></div>
             {tool.version && <div><dt>Version</dt><dd>{tool.version}</dd></div>}
+            {tool.downloadBadge && (
+              <div>
+                <dt>Downloads</dt>
+                <dd>
+                  <img
+                    className="facts__badge"
+                    src={tool.downloadBadge}
+                    alt={`Total downloads of ${tool.name}`}
+                    height={20}
+                    loading="lazy"
+                  />
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
         <div className="tricolour-rule" aria-hidden="true" />

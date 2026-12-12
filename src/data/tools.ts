@@ -22,6 +22,8 @@ export type Tool = {
   /** For example 'MIT' or 'Proprietary'. */
   license: string
   version?: string
+  /** URL of a total-downloads badge image, e.g. from shields.io. */
+  downloadBadge?: string
   install: { label: string; command: string }
   links: { label: string; href: string }[]
   features: { title: string; text: string }[]
@@ -43,6 +45,7 @@ export const tools: Tool[] = [
     openSource: true,
     license: 'MIT',
     version: '0.1.1',
+    downloadBadge: 'https://img.shields.io/crates/d/laravel-rust-razorpay',
     install: { label: 'Add the crate', command: 'cargo add laravel-rust-razorpay' },
     links: [
       { label: 'Source on GitHub', href: 'https://github.com/indiafirstlab/laravel-rust-razorpay' },
@@ -189,6 +192,7 @@ let link = razorpay
     openSource: true,
     license: 'MIT',
     version: '0.1.1',
+    downloadBadge: 'https://img.shields.io/crates/d/laravel-rust-firebase',
     install: { label: 'Add the crate', command: 'cargo add laravel-rust-firebase' },
     links: [
       { label: 'Source on GitHub', href: 'https://github.com/indiafirstlab/laravel-rust-firebase' },

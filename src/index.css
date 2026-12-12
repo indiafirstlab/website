@@ -237,6 +237,7 @@ code, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .facts div { display: flex; flex-direction: column; }
 .facts dt { font-size: 0.85rem; color: rgb(255 255 255 / 0.6); }
 .facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+.facts__badge { display: block; height: 20px; width: auto; margin-top: 0.3rem; }
 .tricolour-rule { height: 8px; background: linear-gradient(90deg, var(--kesari) 0 33.3%, var(--white) 33.3% 66.6%, var(--hara) 66.6%); }
 
 .tool__body { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 3.5rem; padding-block: 3.5rem 5rem; align-items: start; }
